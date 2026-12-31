@@ -1,20 +1,11 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-# image will be published to ghcr.io/<user>/<name>
 name: boolean-linux
-# description will be included in the image's metadata
 description: Boolean Linux — Fedora based operating system with optimisation for default users or gamers
 
-# Базовый образ Fedora Kinoite (временно без nvidia-тега latest из-за ошибки pull)
-base-image: ghcr.io/ublue-os/kinoite
+base-image: ghcr.io/ublue-os/kinoite-main
 image-version: latest
 
-# module configuration, executed in order
 modules:
-  - type: files
-    files:
-      - source: system
-        destination: /
-
   - type: dnf
     repos:
       copr:
@@ -36,4 +27,3 @@ modules:
           - org.mozilla.firefox
           - com.obsproject.Studio
           - com.protonvpn.www
-      - scope: user
