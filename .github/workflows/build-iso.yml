@@ -1,0 +1,26 @@
+name: Build ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Maximize build space
+        uses: easimon/maximize-build-space@master
+        with:
+          root-reserve-mb: 512
+          temp-reserve-mb: 100
+          remove-dotnet: true
+          remove-haskell: true
+          remove-android: true
+
+      - name: Generate ISO with BlueBuild
+        uses: blue-build/github-action@v1.15
+        with:
+          recipe: recipes/recipe.yml
+          build_opts: --no-sign
