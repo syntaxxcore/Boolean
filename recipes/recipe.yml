@@ -38,5 +38,3 @@ modules:
           - com.obsproject.Studio
           - com.protonvpn.www
       - scope: user # добавляем Flathub и для пользователя
-
-  - type: signing # подпись образа для безопасного rebase и обновлений
