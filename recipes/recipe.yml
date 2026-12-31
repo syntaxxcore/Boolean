@@ -4,16 +4,16 @@ name: boolean-linux
 # description will be included in the image's metadata
 description: Boolean Linux — Fedora based operating system with optimisation for default users or gamers
 
-# Базовый образ со встроенными драйверами NVIDIA (обои Fedora остаются стандартными)
-base-image: ghcr.io/ublue-os/kinoite-nvidia
-image-version: latest # можно зафиксировать конкретную версию Fedora, например 42
+# Базовый образ Fedora Kinoite (временно без nvidia-тега latest из-за ошибки pull)
+base-image: ghcr.io/ublue-os/kinoite
+image-version: latest
 
 # module configuration, executed in order
 modules:
   - type: files
     files:
       - source: system
-        destination: / # копирует всё из папки files/system/* в корень /
+        destination: /
 
   - type: dnf
     repos:
@@ -25,16 +25,15 @@ modules:
         - starship
     remove:
       packages:
-        # Удаляем встроенный RPM Firefox, чтобы использовать Flatpak-версию
         - firefox
         - firefox-langpacks
 
   - type: default-flatpaks
     configurations:
-      - notify: true # показывать уведомление об установке/обновлении
+      - notify: true
         scope: system
         install:
           - org.mozilla.firefox
           - com.obsproject.Studio
           - com.protonvpn.www
-      - scope: user # добавляем Flathub и для пользователя
+      - scope: user
