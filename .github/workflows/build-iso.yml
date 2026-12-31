@@ -22,5 +22,5 @@ jobs:
       - name: Generate ISO with BlueBuild
         uses: blue-build/github-action@v1.15
         with:
-          recipe: recipes/recipe.yml
+          recipe: recipe.yml
           build_opts: --no-sign
